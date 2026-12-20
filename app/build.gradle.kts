@@ -26,7 +26,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.9.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.2")
-    implementation("com.arthenica:ffmpeg-kit-full:6.0-2")
+        implementation("dev.ffmpegkit-maintained:ffmpeg-kit-full:6.0.3")
     implementation("com.github.wendykierp:JTransforms:3.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }
