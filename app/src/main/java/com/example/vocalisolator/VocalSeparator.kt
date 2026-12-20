@@ -104,12 +104,14 @@ class VocalSeparator(private val ctx: Context) {
     }
 
     // simple in-place FFT (size must be a power of two or mixed radix; 6144 = 3 * 2048)
-    private fun fft(re: FloatArray, im: FloatArray, inverse: Boolean) {
-        // Use a tested FFT library here, for example JTransforms (org.jtransforms:jtransforms:3.1)
-        // Add it to gradle, then call DoubleFFT_1D(nFft).complexForward / complexInverse.
-        TODO("connect JTransforms")
+        private fun fft(re: FloatArray, im: FloatArray, inverse: Boolean) {
+        val n = re.size
+        val data = DoubleArray(2 * n)
+        for (i in 0 until n) { data[2 * i] = re[i].toDouble(); data[2 * i + 1] = im[i].toDouble() }
+        val f = org.jtransforms.fft.DoubleFFT_1D(n.toLong())
+        if (inverse) f.complexInverse(data, true) else f.complexForward(data)
+        for (i in 0 until n) { re[i] = data[2 * i].toFloat(); im[i] = data[2 * i + 1].toFloat() }
     }
-
     private fun readWav(f: File): Pair<FloatArray, FloatArray> {
         val b = ByteBuffer.wrap(f.readBytes().copyOfRange(44, f.length().toInt())).order(ByteOrder.LITTLE_ENDIAN)
         val n = b.remaining() / 4
